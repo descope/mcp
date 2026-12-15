@@ -13,8 +13,8 @@
   ],
   "packageRules": [
     {
-      "description": "One PR for workflow action, image and tool updates, still pinned to digests",
-      "matchManagers": ["github-actions", "custom.regex"],
+      "description": "One PR for workflow action and tool updates, actions still pinned to digests",
+      "matchManagers": ["github-actions", "mise", "custom.regex"],
       "groupName": "github actions"
     }
   ]
