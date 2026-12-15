@@ -19,19 +19,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      MCP_PUBLISHER_VERSION: 1.8.31
-      MCP_PUBLISHER_SHA256: ad97f2a32da996c6844e8c3d2b93973a6b1970cb5353cf902c94f7283877c88f
+      # renovate: datasource=github-releases depName=modelcontextprotocol/registry
+      MCP_PUBLISHER_VERSION: v1.8.31
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      # Upstream-documented install: the release asset must carry a Sigstore
+      # signature from the registry's release workflow at that tag.
       - name: Install mcp-publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           archive=mcp-publisher_linux_amd64.tar.gz
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
-            "https://github.com/modelcontextprotocol/registry/releases/download/v${MCP_PUBLISHER_VERSION}/${archive}"
-          echo "${MCP_PUBLISHER_SHA256}  $RUNNER_TEMP/${archive}" | sha256sum --check --strict
+          gh release download "$MCP_PUBLISHER_VERSION" -R modelcontextprotocol/registry -D "$RUNNER_TEMP" \
+            -p "$archive" -p "$archive.sigstore.json"
+          cosign verify-blob --bundle "$RUNNER_TEMP/$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$RUNNER_TEMP/$archive"
           tar -xzf "$RUNNER_TEMP/$archive" mcp-publisher
 
       - name: Validate against the registry schema
@@ -41,21 +50,11 @@ jobs:
     name: actionlint
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      ACTIONLINT_VERSION: 1.7.12
-      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install actionlint
-        run: |
-          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
-            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
-          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/${archive}" | sha256sum --check --strict
-          tar -xzf "$RUNNER_TEMP/$archive" actionlint
-
-      - name: Lint workflows
-        run: ./actionlint -color
+      - uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        with:
+          args: -color
