@@ -32,4 +32,4 @@ Sign in with your Descope account when the client prompts you.
 
 ## Releasing
 
-Changes to `server.json` merged with [Conventional Commits](https://www.conventionalcommits.org) open a release PR via release-please. Merging it bumps the version and publishes the record to the MCP Registry.
+Changes to `server.json` merged with [Conventional Commits](https://www.conventionalcommits.org) open a release PR via release-please. Merging it bumps the version and publishes the record to the MCP Registry, authenticated by DNS for `descope.com` with the `MCP_REGISTRY_PRIVATE_KEY` secret of the `mcp-registry` environment.
