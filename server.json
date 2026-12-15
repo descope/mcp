@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.descope/mcp",
+  "title": "Descope",
+  "description": "Manage Descope authentication projects, flows, users and tenants from your AI assistant.",
+  "version": "1.0.0",
+  "websiteUrl": "https://docs.descope.com/mcp",
+  "repository": {
+    "url": "https://github.com/descope/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://github.com/descope.png",
+      "mimeType": "image/png",
+      "sizes": ["460x460"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.descope.com"
+    }
+  ]
+}
