@@ -3,7 +3,7 @@
   "name": "com.descope/mcp",
   "title": "Descope",
   "description": "Manage Descope authentication projects, flows, users and tenants from your AI assistant.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://docs.descope.com/mcp",
   "repository": {
     "url": "https://github.com/descope/mcp",
@@ -13,7 +13,9 @@
     {
       "src": "https://github.com/descope.png",
       "mimeType": "image/png",
-      "sizes": ["460x460"]
+      "sizes": [
+        "460x460"
+      ]
     }
   ],
   "remotes": [
