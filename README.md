@@ -1,0 +1,2 @@
+# mcp
+Descope MCP Server
