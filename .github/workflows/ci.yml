@@ -55,8 +55,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # mise.lock pins each tool's checksum; the action verifies mise itself
+      # against its minisign-signed checksums.
       - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
+          # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
+          version: 2026.12.8
           install_args: actionlint
 
       - name: Lint workflows
